@@ -24,7 +24,7 @@
       "autoconnect": false,
       "modules": [
         {
-          "id": "net.fabricmc:fabric-loader:0.20.1",
+          "id": "net.fabricmc:fabric-loader:0.16.10",
           "name": "Fabric (fabric-loader)",
           "type": "Fabric",
           "artifact": {
