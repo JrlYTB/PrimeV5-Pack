@@ -2975,17 +2975,6 @@
           }
         },
         {
-          "id": ".data.json",
-          "name": ".data.json",
-          "type": "File",
-          "artifact": {
-            "size": 164,
-            "url": "https://jrlytb.github.io/PrimeV5-Pack/servers/PrimeV5-1.20.1/files/config/euphoria_patcher/.data.json",
-            "MD5": "b1cfde255c146c11240fc3348cbbb237",
-            "path": "config/euphoria_patcher/.data.json"
-          }
-        },
-        {
           "id": "settings.toml",
           "name": "settings.toml",
           "type": "File",
