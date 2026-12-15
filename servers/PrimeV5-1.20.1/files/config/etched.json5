@@ -1,0 +1,14 @@
+{
+	// Disables right clicking music discs into boomboxes and allows the menu to be used by shift right-clicking.
+	useBoomboxMenu: false,
+	// Disables right clicking music discs into album covers and allows the menu to be used by shift right-clicking
+	useAlbumCoverMenu: false,
+	// Displays note particles appear above jukeboxes while a record is playing.
+	showNotes: true,
+	// Always plays tracks in stereo even when in-world.
+	forceStereo: false,
+	// Adds bard stalls to villages as they generate. Turn off if a village overhaul mod should own village layout entirely.
+	addBardHousesToVillages: true,
+	// Domains that discs and radios are allowed to stream from, such as "files.catbox.moe". Subdomains of a listed domain are allowed too. Leave empty to allow any domain. The server's own list is what counts, so a client cannot talk its way past it.
+	allowedDomains: []
+}

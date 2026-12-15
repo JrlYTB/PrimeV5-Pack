@@ -1,0 +1,128 @@
+{
+  "uuid": "a4431c87-f5d3-4a22-bd39-fabef5667c79",
+  "name": "Jrlx12",
+  "firstSeen": "2026-12-14T11:14:31.560544600Z",
+  "lastSeen": "2026-12-15T10:59:26.810875Z",
+  "joins": 0,
+  "currentMods": [],
+  "visibleMods": [],
+  "platformMods": [],
+  "activeResourcePacks": [
+    {
+      "id": "continuity:default",
+      "name": "continuity:default",
+      "fingerprint": ""
+    },
+    {
+      "id": "continuity:glass_pane_culling_fix",
+      "name": "continuity:glass_pane_culling_fix",
+      "fingerprint": ""
+    },
+    {
+      "id": "fabric",
+      "name": "fabric",
+      "fingerprint": ""
+    },
+    {
+      "id": "file/Holiday 2017.zip",
+      "name": "Holiday 2017.zip",
+      "fingerprint": "27a727129e28e745c476e42bfc0a2315e7c2074e18927cbcbe77b3a0a772cc91"
+    },
+    {
+      "id": "file/VanillaTweaks_r445563_MC1.20.x.zip",
+      "name": "VanillaTweaks_r445563_MC1.20.x.zip",
+      "fingerprint": "9efae8922a87b5a85923c60148b5f1ef34efff54d0a2502e03f327ae995d3670"
+    },
+    {
+      "id": "Moonlight Mods Dynamic Assets",
+      "name": "Moonlight Mods Dynamic Assets",
+      "fingerprint": ""
+    },
+    {
+      "id": "serilum_mod_translations",
+      "name": "serilum_mod_translations",
+      "fingerprint": ""
+    },
+    {
+      "id": "vanilla",
+      "name": "Default",
+      "fingerprint": ""
+    }
+  ],
+  "inactiveResourcePacks": [],
+  "history": [
+    {
+      "time": "2026-12-14T11:14:31.560544600Z",
+      "event": "added",
+      "type": "resource_pack",
+      "id": "fabric",
+      "name": "fabric",
+      "state": "active",
+      "fingerprint": ""
+    },
+    {
+      "time": "2026-12-15T00:54:11.165762300Z",
+      "event": "added",
+      "type": "resource_pack",
+      "id": "continuity:default",
+      "name": "continuity:default",
+      "state": "active",
+      "fingerprint": ""
+    },
+    {
+      "time": "2026-12-15T00:54:11.165762300Z",
+      "event": "added",
+      "type": "resource_pack",
+      "id": "continuity:glass_pane_culling_fix",
+      "name": "continuity:glass_pane_culling_fix",
+      "state": "active",
+      "fingerprint": ""
+    },
+    {
+      "time": "2026-12-15T00:54:11.165762300Z",
+      "event": "added",
+      "type": "resource_pack",
+      "id": "file/Holiday 2017.zip",
+      "name": "Holiday 2017.zip",
+      "state": "active",
+      "fingerprint": "27a727129e28e745c476e42bfc0a2315e7c2074e18927cbcbe77b3a0a772cc91"
+    },
+    {
+      "time": "2026-12-15T00:54:11.165762300Z",
+      "event": "added",
+      "type": "resource_pack",
+      "id": "Moonlight Mods Dynamic Assets",
+      "name": "Moonlight Mods Dynamic Assets",
+      "state": "active",
+      "fingerprint": ""
+    },
+    {
+      "time": "2026-12-15T00:54:11.165762300Z",
+      "event": "added",
+      "type": "resource_pack",
+      "id": "serilum_mod_translations",
+      "name": "serilum_mod_translations",
+      "state": "active",
+      "fingerprint": ""
+    },
+    {
+      "time": "2026-12-15T00:54:11.165762300Z",
+      "event": "added",
+      "type": "resource_pack",
+      "id": "vanilla",
+      "name": "Default",
+      "state": "active",
+      "fingerprint": ""
+    },
+    {
+      "time": "2026-12-15T10:59:26.810875Z",
+      "event": "added",
+      "type": "resource_pack",
+      "id": "file/VanillaTweaks_r445563_MC1.20.x.zip",
+      "name": "VanillaTweaks_r445563_MC1.20.x.zip",
+      "state": "active",
+      "fingerprint": "9efae8922a87b5a85923c60148b5f1ef34efff54d0a2502e03f327ae995d3670"
+    }
+  ],
+  "detectionTimestamps": []
+}

@@ -1,0 +1,1216 @@
+{
+  "__comment": [
+    "Mobs will be able to equip items declared here",
+    "The first number is the weight while the second number is the quality",
+    "Weight is the weight of an item. Higher weight means that the item is more likely to get choosen",
+    "Quality is a modifier applied to the weight. The final weight used is weight + quality * current difficulty"
+  ],
+  "MAINHAND": {
+    "advancednetherite:netherite_diamond_axe": [
+      12918,
+      10.660509
+    ],
+    "advancednetherite:netherite_diamond_sword": [
+      12934,
+      10.626996
+    ],
+    "advancednetherite:netherite_emerald_axe": [
+      13678,
+      9.071943
+    ],
+    "advancednetherite:netherite_emerald_sword": [
+      13725,
+      8.973911
+    ],
+    "advancednetherite:netherite_gold_axe": [
+      14258,
+      7.8634324
+    ],
+    "advancednetherite:netherite_gold_sword": [
+      14336,
+      7.701056
+    ],
+    "advancednetherite:netherite_iron_axe": [
+      14354,
+      7.663587
+    ],
+    "advancednetherite:netherite_iron_sword": [
+      14424,
+      7.517878
+    ],
+    "aether:candy_cane_sword": [
+      18339,
+      0.0081
+    ],
+    "aether:flaming_sword": [
+      17477,
+      1.0088911
+    ],
+    "aether:gravitite_axe": [
+      15615,
+      5.022479
+    ],
+    "aether:gravitite_sword": [
+      15677,
+      4.889481
+    ],
+    "aether:hammer_of_kingbdogz": [
+      17930,
+      0.049
+    ],
+    "aether:holy_sword": [
+      17477,
+      1.0088911
+    ],
+    "aether:holystone_axe": [
+      18046,
+      0.0374
+    ],
+    "aether:holystone_sword": [
+      18154,
+      0.026599998
+    ],
+    "aether:lightning_sword": [
+      17477,
+      1.0088911
+    ],
+    "aether:phoenix_bow": [
+      15852,
+      4.508568
+    ],
+    "aether:pig_slayer": [
+      18015,
+      0.040499996
+    ],
+    "aether:skyroot_axe": [
+      18230,
+      0.019
+    ],
+    "aether:skyroot_sword": [
+      18293,
+      0.0127
+    ],
+    "aether:valkyrie_axe": [
+      15615,
+      5.022479
+    ],
+    "aether:valkyrie_lance": [
+      15677,
+      4.889481
+    ],
+    "aether:vampire_blade": [
+      14878,
+      6.5723376
+    ],
+    "aether:zanite_axe": [
+      17843,
+      0.51635593
+    ],
+    "aether:zanite_sword": [
+      17930,
+      0.049
+    ],
+    "betterend:aeternium_axe": [
+      14478,
+      7.405473
+    ],
+    "betterend:aeternium_sword": [
+      14552,
+      7.2514286
+    ],
+    "betterend:terminite_axe": [
+      16140,
+      3.8416624
+    ],
+    "betterend:terminite_sword": [
+      16239,
+      3.579698
+    ],
+    "betterend:thallasium_axe": [
+      17741,
+      0.66491455
+    ],
+    "betterend:thallasium_sword": [
+      17822,
+      0.54957026
+    ],
+    "betternether:cincinnasite_axe": [
+      17380,
+      1.1332608
+    ],
+    "betternether:cincinnasite_axe_diamond": [
+      14740,
+      6.859946
+    ],
+    "betternether:cincinnasite_sword": [
+      17473,
+      1.0140219
+    ],
+    "betternether:cincinnasite_sword_diamond": [
+      14808,
+      6.7182612
+    ],
+    "betternether:flaming_ruby_axe": [
+      13321,
+      9.81733
+    ],
+    "betternether:flaming_ruby_sword": [
+      13368,
+      9.719118
+    ],
+    "betternether:nether_ruby_axe": [
+      13912,
+      8.584065
+    ],
+    "betternether:nether_ruby_sword": [
+      13975,
+      8.452794
+    ],
+    "deeperdarker:resonarium_axe": [
+      16240,
+      3.5768492
+    ],
+    "deeperdarker:resonarium_sword": [
+      16302,
+      3.385685
+    ],
+    "deeperdarker:warden_axe": [
+      13908,
+      8.592401
+    ],
+    "deeperdarker:warden_sword": [
+      13986,
+      8.429875
+    ],
+    "festive_delight:rolling_pin": [
+      18160,
+      0.025999999
+    ],
+    "gobber2:gobber2_axe": [
+      11730,
+      13.157757
+    ],
+    "gobber2:gobber2_axe_end": [
+      4528,
+      28.615059
+    ],
+    "gobber2:gobber2_axe_nether": [
+      9334,
+      18.245129
+    ],
+    "gobber2:gobber2_bow": [
+      8420,
+      20.201805
+    ],
+    "gobber2:gobber2_bow_end": [
+      20,
+      38.492146
+    ],
+    "gobber2:gobber2_bow_nether": [
+      5620,
+      26.242443
+    ],
+    "gobber2:gobber2_sword": [
+      11730,
+      13.157757
+    ],
+    "gobber2:gobber2_sword_end": [
+      4528,
+      28.615059
+    ],
+    "gobber2:gobber2_sword_nether": [
+      9334,
+      18.245129
+    ],
+    "gobber2:gobber2_sword_sniper": [
+      4528,
+      28.615059
+    ],
+    "gobber2:gobber2_tree_axe": [
+      11730,
+      13.157757
+    ],
+    "gobber2:gobber2_tree_axe_end": [
+      4528,
+      28.615059
+    ],
+    "gobber2:gobber2_tree_axe_nether": [
+      9334,
+      18.245129
+    ],
+    "majruszsdifficulty:enderium_axe": [
+      14552,
+      7.2514286
+    ],
+    "majruszsdifficulty:enderium_sword": [
+      14599,
+      7.15358
+    ],
+    "majruszsdifficulty:wither_sword": [
+      17718,
+      0.6959233
+    ],
+    "minecraft:bow": [
+      15852,
+      4.508568
+    ],
+    "minecraft:crossbow": [
+      16146,
+      3.826627
+    ],
+    "minecraft:diamond_axe": [
+      15615,
+      5.022479
+    ],
+    "minecraft:diamond_sword": [
+      15677,
+      4.889481
+    ],
+    "minecraft:enchanted_book": [
+      16820,
+      1.8573177
+    ],
+    "minecraft:golden_axe": [
+      18276,
+      0.014399999
+    ],
+    "minecraft:golden_sword": [
+      18339,
+      0.0081
+    ],
+    "minecraft:iron_axe": [
+      17843,
+      0.51635593
+    ],
+    "minecraft:iron_sword": [
+      17930,
+      0.049
+    ],
+    "minecraft:lingering_potion{Potion:\"minecraft:harming\"}": [
+      16920,
+      1.7269388
+    ],
+    "minecraft:netherite_axe": [
+      14779,
+      6.778693
+    ],
+    "minecraft:netherite_sword": [
+      14849,
+      6.632802
+    ],
+    "minecraft:snowball": [
+      17870,
+      0.46844563
+    ],
+    "minecraft:splash_potion{Potion:\"minecraft:harming\"}": [
+      16920,
+      1.7269388
+    ],
+    "minecraft:stone_axe": [
+      18046,
+      0.0374
+    ],
+    "minecraft:stone_sword": [
+      18154,
+      0.026599998
+    ],
+    "minecraft:tnt": [
+      16720,
+      1.9881918
+    ],
+    "minecraft:trident": [
+      15920,
+      4.357304
+    ],
+    "minecraft:wooden_axe": [
+      18230,
+      0.019
+    ],
+    "minecraft:wooden_sword": [
+      18293,
+      0.0127
+    ],
+    "soulsweapons:bloodlust": [
+      15718,
+      4.8010597
+    ],
+    "soulsweapons:bloodthirster": [
+      14929,
+      6.4659643
+    ],
+    "soulsweapons:bluemoon_greatsword": [
+      15316,
+      5.655892
+    ],
+    "soulsweapons:bluemoon_shortsword": [
+      15345,
+      5.594865
+    ],
+    "soulsweapons:chungus_staff": [
+      16130,
+      3.866548
+    ],
+    "soulsweapons:comet_spear": [
+      15316,
+      5.655892
+    ],
+    "soulsweapons:crucible_sword": [
+      15283,
+      5.725262
+    ],
+    "soulsweapons:dark_moon_greatsword": [
+      15246,
+      5.802954
+    ],
+    "soulsweapons:darkin_blade": [
+      14818,
+      6.697421
+    ],
+    "soulsweapons:darkin_scythe": [
+      15199,
+      5.9015265
+    ],
+    "soulsweapons:darkin_scythe_pre": [
+      15283,
+      5.725262
+    ],
+    "soulsweapons:darkmoon_longbow": [
+      13820,
+      8.775823
+    ],
+    "soulsweapons:dawnbreaker": [
+      15316,
+      5.655892
+    ],
+    "soulsweapons:dragon_staff": [
+      15316,
+      5.655892
+    ],
+    "soulsweapons:dragonbane": [
+      15283,
+      5.725262
+    ],
+    "soulsweapons:dragonslayer_swordspear": [
+      15316,
+      5.655892
+    ],
+    "soulsweapons:draugr": [
+      15435,
+      5.405014
+    ],
+    "soulsweapons:draupnir_spear": [
+      15316,
+      5.655892
+    ],
+    "soulsweapons:empowered_dawnbreaker": [
+      15246,
+      5.802954
+    ],
+    "soulsweapons:excalibur": [
+      13970,
+      8.463211
+    ],
+    "soulsweapons:featherlight": [
+      15316,
+      5.655892
+    ],
+    "soulsweapons:forlorn_scythe": [
+      15578,
+      5.1015
+    ],
+    "soulsweapons:freyr_sword": [
+      15345,
+      5.594865
+    ],
+    "soulsweapons:frostmourne": [
+      15205,
+      5.88895
+    ],
+    "soulsweapons:galeforce": [
+      14020,
+      8.359047
+    ],
+    "soulsweapons:glaive_of_hodir": [
+      15316,
+      5.655892
+    ],
+    "soulsweapons:guts_sword": [
+      15619,
+      5.0139213
+    ],
+    "soulsweapons:holy_greatsword": [
+      15689,
+      4.8636436
+    ],
+    "soulsweapons:holy_moonlight_greatsword": [
+      15246,
+      5.802954
+    ],
+    "soulsweapons:holy_moonlight_sword": [
+      15345,
+      5.594865
+    ],
+    "soulsweapons:kirkhammer": [
+      15656,
+      4.934618
+    ],
+    "soulsweapons:kraken_slayer": [
+      14104,
+      8.184088
+    ],
+    "soulsweapons:kraken_slayer_crossbow": [
+      14560,
+      7.234774
+    ],
+    "soulsweapons:leviathan_axe": [
+      15246,
+      5.802954
+    ],
+    "soulsweapons:lich_bane": [
+      15345,
+      5.594865
+    ],
+    "soulsweapons:master_sword": [
+      15316,
+      5.655892
+    ],
+    "soulsweapons:mehrunes_razor": [
+      15370,
+      5.542202
+    ],
+    "soulsweapons:mjolnir": [
+      15283,
+      5.725262
+    ],
+    "soulsweapons:moonlight_greatsword": [
+      15283,
+      5.725262
+    ],
+    "soulsweapons:moonlight_shortsword": [
+      15316,
+      5.655892
+    ],
+    "soulsweapons:moonstone_axe": [
+      15343,
+      5.599076
+    ],
+    "soulsweapons:moonveil": [
+      15283,
+      5.725262
+    ],
+    "soulsweapons:nightfall": [
+      15578,
+      5.1015
+    ],
+    "soulsweapons:nightlords_sword": [
+      15246,
+      5.802954
+    ],
+    "soulsweapons:nights_edge_item": [
+      15246,
+      5.802954
+    ],
+    "soulsweapons:pure_moonlight_greatsword": [
+      15205,
+      5.88895
+    ],
+    "soulsweapons:rageblade": [
+      15345,
+      5.594865
+    ],
+    "soulsweapons:shadow_assassin_scythe": [
+      15199,
+      5.9015265
+    ],
+    "soulsweapons:silver_sword": [
+      15743,
+      4.746931
+    ],
+    "soulsweapons:simons_blade": [
+      15743,
+      4.746931
+    ],
+    "soulsweapons:simons_bowblade": [
+      13912,
+      8.584065
+    ],
+    "soulsweapons:skofnung": [
+      15316,
+      5.655892
+    ],
+    "soulsweapons:soul_reaper": [
+      15205,
+      5.88895
+    ],
+    "soulsweapons:sting": [
+      15370,
+      5.542202
+    ],
+    "soulsweapons:supernova": [
+      15205,
+      5.88895
+    ],
+    "soulsweapons:tonitrus": [
+      15743,
+      4.746931
+    ],
+    "soulsweapons:translucent_double_greatsword": [
+      17744,
+      0.66083413
+    ],
+    "soulsweapons:translucent_glaive": [
+      17773,
+      0.6208355
+    ],
+    "soulsweapons:translucent_sword": [
+      17798,
+      0.5852517
+    ],
+    "soulsweapons:whirligig_sawblade": [
+      15689,
+      4.8636436
+    ],
+    "soulsweapons:withered_wabbajack": [
+      15316,
+      5.655892
+    ],
+    "winterly:cryomarble_axe": [
+      15615,
+      5.022479
+    ],
+    "winterly:cryomarble_sword": [
+      15677,
+      4.889481
+    ]
+  },
+  "OFFHAND": {
+    "minecraft:ender_pearl": [
+      675,
+      1.2102311
+    ],
+    "minecraft:flint_and_steel": [
+      647,
+      1.2461817
+    ],
+    "minecraft:lava_bucket": [
+      275,
+      1.7269388
+    ],
+    "minecraft:shield": [
+      353,
+      1.6255897
+    ]
+  },
+  "FEET": {
+    "advancednetherite:netherite_diamond_boots": [
+      5131,
+      6.060683
+    ],
+    "advancednetherite:netherite_emerald_boots": [
+      5566,
+      5.1441197
+    ],
+    "advancednetherite:netherite_gold_boots": [
+      5555,
+      5.167534
+    ],
+    "advancednetherite:netherite_iron_boots": [
+      6008,
+      4.175677
+    ],
+    "adventurez:gilded_netherite_boots": [
+      6314,
+      3.3720005
+    ],
+    "aether:gravitite_boots": [
+      6543,
+      2.231581
+    ],
+    "aether:neptune_boots": [
+      7373,
+      1.1524966
+    ],
+    "aether:obsidian_boots": [
+      6481,
+      2.3135066
+    ],
+    "aether:phoenix_boots": [
+      6543,
+      2.231581
+    ],
+    "aether:sentry_boots": [
+      7378,
+      1.1460843
+    ],
+    "aether:valkyrie_boots": [
+      6543,
+      2.231581
+    ],
+    "aether:zanite_boots": [
+      7378,
+      1.1460843
+    ],
+    "betterend:aeternium_boots": [
+      5464,
+      5.360601
+    ],
+    "betterend:crystalite_boots": [
+      6402,
+      2.9321702
+    ],
+    "betterend:terminite_boots": [
+      6198,
+      3.7135491
+    ],
+    "betterend:thallasium_boots": [
+      7620,
+      0.8350898
+    ],
+    "betternether:cincinnasite_boots": [
+      7055,
+      1.5620766
+    ],
+    "betternether:flaming_ruby_boots": [
+      6165,
+      3.798844
+    ],
+    "betternether:nether_ruby_boots": [
+      6726,
+      1.9908147
+    ],
+    "deeperdarker:resonarium_boots": [
+      6872,
+      1.7998894
+    ],
+    "deeperdarker:warden_boots": [
+      5587,
+      5.0993676
+    ],
+    "gobber2:gobber2_boots": [
+      3697,
+      9.048998
+    ],
+    "gobber2:gobber2_boots_dragon": [
+      61,
+      16.71182
+    ],
+    "gobber2:gobber2_boots_end": [
+      430,
+      15.927048
+    ],
+    "gobber2:gobber2_boots_nether": [
+      2200,
+      12.184516
+    ],
+    "majruszsdifficulty:enderium_boots": [
+      5997,
+      4.200942
+    ],
+    "majruszsdifficulty:tattered_boots": [
+      8122,
+      0.030599998
+    ],
+    "minecraft:chainmail_boots": [
+      7836,
+      0.540316
+    ],
+    "minecraft:diamond_boots": [
+      6920,
+      1.7373508
+    ],
+    "minecraft:golden_boots": [
+      7902,
+      0.4136078
+    ],
+    "minecraft:iron_boots": [
+      7588,
+      0.8764657
+    ],
+    "minecraft:leather_boots": [
+      8184,
+      0.0244
+    ],
+    "minecraft:netherite_boots": [
+      6793,
+      1.9030677
+    ],
+    "soulsweapons:forlorn_boots": [
+      6584,
+      2.1775014
+    ],
+    "soulsweapons:soul_ingot_boots": [
+      6894,
+      1.7712115
+    ],
+    "soulsweapons:soul_robes_boots": [
+      7622,
+      0.83249766
+    ]
+  },
+  "LEGS": {
+    "advancednetherite:netherite_diamond_leggings": [
+      5131,
+      6.060683
+    ],
+    "advancednetherite:netherite_emerald_leggings": [
+      5566,
+      5.1441197
+    ],
+    "advancednetherite:netherite_gold_leggings": [
+      5555,
+      5.167534
+    ],
+    "advancednetherite:netherite_iron_leggings": [
+      6008,
+      4.175677
+    ],
+    "adventurez:gilded_netherite_leggings": [
+      6336,
+      3.2920542
+    ],
+    "aether:gravitite_leggings": [
+      6543,
+      2.231581
+    ],
+    "aether:neptune_leggings": [
+      7373,
+      1.1524966
+    ],
+    "aether:obsidian_leggings": [
+      6481,
+      2.3135066
+    ],
+    "aether:phoenix_leggings": [
+      6543,
+      2.231581
+    ],
+    "aether:valkyrie_leggings": [
+      6543,
+      2.231581
+    ],
+    "aether:zanite_leggings": [
+      7378,
+      1.1460843
+    ],
+    "betterend:aeternium_leggings": [
+      5464,
+      5.360601
+    ],
+    "betterend:crystalite_leggings": [
+      6402,
+      2.9321702
+    ],
+    "betterend:terminite_leggings": [
+      6288,
+      3.4574375
+    ],
+    "betterend:thallasium_leggings": [
+      7643,
+      0.8052262
+    ],
+    "betternether:cincinnasite_leggings": [
+      7055,
+      1.5620766
+    ],
+    "betternether:flaming_ruby_leggings": [
+      6165,
+      3.798844
+    ],
+    "betternether:nether_ruby_leggings": [
+      6726,
+      1.9908147
+    ],
+    "deeperdarker:resonarium_leggings": [
+      6872,
+      1.7998894
+    ],
+    "deeperdarker:warden_leggings": [
+      5587,
+      5.0993676
+    ],
+    "gobber2:gobber2_leggings": [
+      3697,
+      9.048998
+    ],
+    "gobber2:gobber2_leggings_dragon": [
+      61,
+      16.71182
+    ],
+    "gobber2:gobber2_leggings_end": [
+      430,
+      15.927048
+    ],
+    "gobber2:gobber2_leggings_nether": [
+      2200,
+      12.184516
+    ],
+    "majruszsdifficulty:enderium_leggings": [
+      5997,
+      4.200942
+    ],
+    "majruszsdifficulty:tattered_leggings": [
+      8122,
+      0.030599998
+    ],
+    "minecraft:chainmail_leggings": [
+      7836,
+      0.540316
+    ],
+    "minecraft:diamond_leggings": [
+      6920,
+      1.7373508
+    ],
+    "minecraft:golden_leggings": [
+      7902,
+      0.4136078
+    ],
+    "minecraft:iron_leggings": [
+      7588,
+      0.8764657
+    ],
+    "minecraft:leather_leggings": [
+      8184,
+      0.0244
+    ],
+    "minecraft:netherite_leggings": [
+      6793,
+      1.9030677
+    ],
+    "soulsweapons:forlorn_leggings": [
+      6583,
+      2.1788192
+    ],
+    "soulsweapons:soul_ingot_leggings": [
+      6891,
+      1.7751209
+    ],
+    "soulsweapons:soul_robes_leggings": [
+      7604,
+      0.8557993
+    ]
+  },
+  "CHEST": {
+    "advancednetherite:netherite_diamond_chestplate": [
+      5131,
+      6.060683
+    ],
+    "advancednetherite:netherite_emerald_chestplate": [
+      5566,
+      5.1441197
+    ],
+    "advancednetherite:netherite_gold_chestplate": [
+      5555,
+      5.167534
+    ],
+    "advancednetherite:netherite_iron_chestplate": [
+      6008,
+      4.175677
+    ],
+    "adventurez:gilded_netherite_chestplate": [
+      6336,
+      3.2920542
+    ],
+    "aether:gravitite_chestplate": [
+      6543,
+      2.231581
+    ],
+    "aether:neptune_chestplate": [
+      7373,
+      1.1524966
+    ],
+    "aether:obsidian_chestplate": [
+      6481,
+      2.3135066
+    ],
+    "aether:phoenix_chestplate": [
+      6543,
+      2.231581
+    ],
+    "aether:valkyrie_chestplate": [
+      6543,
+      2.231581
+    ],
+    "aether:zanite_chestplate": [
+      7378,
+      1.1460843
+    ],
+    "betterend:aeternium_chestplate": [
+      5464,
+      5.360601
+    ],
+    "betterend:crystalite_chestplate": [
+      6402,
+      2.9321702
+    ],
+    "betterend:elytra_armored": [
+      5340,
+      5.62223
+    ],
+    "betterend:elytra_crystalite": [
+      6324,
+      3.336733
+    ],
+    "betterend:terminite_chestplate": [
+      6325,
+      3.3331153
+    ],
+    "betterend:thallasium_chestplate": [
+      7652,
+      0.7935043
+    ],
+    "betternether:cincinnasite_chestplate": [
+      7055,
+      1.5620766
+    ],
+    "betternether:flaming_ruby_chestplate": [
+      6165,
+      3.798844
+    ],
+    "betternether:nether_ruby_chestplate": [
+      6726,
+      1.9908147
+    ],
+    "deeperdarker:resonarium_chestplate": [
+      6872,
+      1.7998894
+    ],
+    "deeperdarker:warden_chestplate": [
+      5587,
+      5.0993676
+    ],
+    "gobber2:gobber2_chestplate": [
+      3697,
+      9.048998
+    ],
+    "gobber2:gobber2_chestplate_dragon": [
+      61,
+      16.71182
+    ],
+    "gobber2:gobber2_chestplate_end": [
+      430,
+      15.927048
+    ],
+    "gobber2:gobber2_chestplate_nether": [
+      2200,
+      12.184516
+    ],
+    "majruszsdifficulty:enderium_chestplate": [
+      5997,
+      4.200942
+    ],
+    "majruszsdifficulty:tattered_chestplate": [
+      8122,
+      0.030599998
+    ],
+    "minecraft:chainmail_chestplate": [
+      7836,
+      0.540316
+    ],
+    "minecraft:diamond_chestplate": [
+      6920,
+      1.7373508
+    ],
+    "minecraft:golden_chestplate": [
+      7902,
+      0.4136078
+    ],
+    "minecraft:iron_chestplate": [
+      7588,
+      0.8764657
+    ],
+    "minecraft:leather_chestplate": [
+      8184,
+      0.0244
+    ],
+    "minecraft:netherite_chestplate": [
+      6793,
+      1.9030677
+    ],
+    "soulsweapons:arkenplate": [
+      5000,
+      6.334477
+    ],
+    "soulsweapons:chaos_robes": [
+      7716,
+      0.7092771
+    ],
+    "soulsweapons:enhanced_arkenplate": [
+      5000,
+      6.334477
+    ],
+    "soulsweapons:enhanced_withered_chest": [
+      5000,
+      6.334477
+    ],
+    "soulsweapons:forlorn_chestplate": [
+      6565,
+      2.2025528
+    ],
+    "soulsweapons:soul_ingot_chestplate": [
+      6872,
+      1.7998894
+    ],
+    "soulsweapons:soul_robes_chestplate": [
+      7580,
+      0.88678515
+    ],
+    "soulsweapons:withered_chest": [
+      5000,
+      6.334477
+    ]
+  },
+  "HEAD": {
+    "advancednetherite:netherite_diamond_helmet": [
+      5131,
+      6.060683
+    ],
+    "advancednetherite:netherite_emerald_helmet": [
+      5566,
+      5.1441197
+    ],
+    "advancednetherite:netherite_gold_helmet": [
+      5555,
+      5.167534
+    ],
+    "advancednetherite:netherite_iron_helmet": [
+      6008,
+      4.175677
+    ],
+    "adventurez:gilded_netherite_helmet": [
+      6310,
+      3.385685
+    ],
+    "aether:gravitite_helmet": [
+      6543,
+      2.231581
+    ],
+    "aether:neptune_helmet": [
+      7373,
+      1.1524966
+    ],
+    "aether:obsidian_helmet": [
+      6481,
+      2.3135066
+    ],
+    "aether:phoenix_helmet": [
+      6543,
+      2.231581
+    ],
+    "aether:valkyrie_helmet": [
+      6543,
+      2.231581
+    ],
+    "aether:zanite_helmet": [
+      7378,
+      1.1460843
+    ],
+    "betterend:aeternium_helmet": [
+      5464,
+      5.360601
+    ],
+    "betterend:crystalite_helmet": [
+      6402,
+      2.9321702
+    ],
+    "betterend:terminite_helmet": [
+      6075,
+      4.0191774
+    ],
+    "betterend:thallasium_helmet": [
+      7589,
+      0.8751751
+    ],
+    "betternether:cincinnasite_helmet": [
+      7055,
+      1.5620766
+    ],
+    "betternether:flaming_ruby_helmet": [
+      6165,
+      3.798844
+    ],
+    "betternether:nether_ruby_helmet": [
+      6726,
+      1.9908147
+    ],
+    "deeperdarker:resonarium_helmet": [
+      6872,
+      1.7998894
+    ],
+    "deeperdarker:warden_helmet": [
+      5587,
+      5.0993676
+    ],
+    "gobber2:gobber2_helmet": [
+      3697,
+      9.048998
+    ],
+    "gobber2:gobber2_helmet_dragon": [
+      61,
+      16.71182
+    ],
+    "gobber2:gobber2_helmet_end": [
+      430,
+      15.927048
+    ],
+    "gobber2:gobber2_helmet_nether": [
+      2200,
+      12.184516
+    ],
+    "majruszsdifficulty:enderium_helmet": [
+      5997,
+      4.200942
+    ],
+    "majruszsdifficulty:tattered_helmet": [
+      8122,
+      0.030599998
+    ],
+    "minecraft:chainmail_helmet": [
+      7836,
+      0.540316
+    ],
+    "minecraft:diamond_helmet": [
+      6920,
+      1.7373508
+    ],
+    "minecraft:golden_helmet": [
+      7902,
+      0.4136078
+    ],
+    "minecraft:iron_helmet": [
+      7588,
+      0.8764657
+    ],
+    "minecraft:leather_helmet": [
+      8184,
+      0.0244
+    ],
+    "minecraft:netherite_helmet": [
+      6793,
+      1.9030677
+    ],
+    "minecraft:turtle_helmet": [
+      7532,
+      0.948558
+    ],
+    "soulsweapons:chaos_crown": [
+      7724,
+      0.69859964
+    ],
+    "soulsweapons:chaos_helmet": [
+      4987,
+      6.361618
+    ],
+    "soulsweapons:forlorn_helmet": [
+      6585,
+      2.1761835
+    ],
+    "soulsweapons:soul_ingot_helmet": [
+      6841,
+      1.8403403
+    ],
+    "soulsweapons:soul_robes_helmet": [
+      7588,
+      0.8764657
+    ]
+  }
+}

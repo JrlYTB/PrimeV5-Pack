@@ -1,0 +1,19 @@
+{
+  "allowMovement": {
+    "me.shedaniel.rei.impl.client.gui.screen.DefaultDisplayViewingScreen": true,
+    "io.wispforest.accessories.client.gui.AccessoriesScreen": true,
+    "com.aetherteam.aether.client.gui.screen.inventory.AccessoriesScreen": true,
+    "com.aetherteam.aether.client.gui.screen.perks.MoaSkinsScreen": true,
+    "xaero.common.gui.GuiWaypoints": true,
+    "betteradvancements.common.gui.BetterAdvancementsScreen": true,
+    "de.maxhenkel.voicechat.gui.onboarding.IntroductionOnboardingScreen": true,
+    "de.maxhenkel.voicechat.gui.VoiceChatSettingsScreen": true,
+    "net.minecraft.class_433": true
+  },
+  "hideBackground": {
+    "me.shedaniel.rei.impl.client.gui.screen.DefaultDisplayViewingScreen": true,
+    "io.wispforest.accessories.client.gui.AccessoriesScreen": true,
+    "com.aetherteam.aether.client.gui.screen.inventory.AccessoriesScreen": true,
+    "com.aetherteam.aether.client.gui.screen.perks.MoaSkinsScreen": true
+  }
+}
