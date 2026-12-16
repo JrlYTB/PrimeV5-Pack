@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime V5 — Launcher Officiel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0b10;
+            --card: #14141d;
+            --border: rgba(255, 255, 255, 0.08);
+            --primary: #ff2e55;
+            --text: #f4f4f6;
+            --muted: #9ca3af;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #2a0d18 0%, var(--bg) 60%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .container { max-width: 680px; width: 100%; text-align: center; }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 46, 85, 0.15);
+            border: 1px solid rgba(255, 46, 85, 0.4);
+            color: #ff6b87;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            line-height: 1.05;
+            margin-bottom: 16px;
+        }
+        h1 span {
+            background: linear-gradient(135deg, #ff2e55, #ff7b54);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        p.subtitle {
+            color: var(--muted);
+            font-size: 1.08rem;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--primary), #e01e45);
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.15rem;
+            font-weight: 800;
+            padding: 18px 36px;
+            border-radius: 14px;
+            box-shadow: 0 12px 32px rgba(255, 46, 85, 0.35);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 40px rgba(255, 46, 85, 0.5);
+        }
+        .meta { margin-top: 12px; font-size: 0.85rem; color: var(--muted); }
+        .ip-box {
+            margin: 28px auto 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .ip-box:hover { border-color: rgba(255, 46, 85, 0.5); }
+        .ip-box code { font-family: monospace; font-size: 0.95rem; color: #fff; }
+        .ip-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: rgba(255,255,255,0.08);
+            padding: 4px 8px;
+            border-radius: 6px;
+            color: var(--muted);
+        }
+        .steps {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px;
+            text-align: left;
+        }
+        .step {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+        }
+        .step-num { color: var(--primary); font-weight: 900; font-size: 0.85rem; margin-bottom: 6px; }
+        .step h3 { font-size: 0.98rem; margin-bottom: 6px; }
+        .step p { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="badge">Minecraft 1.20.1 • Fabric Modpack</div>
+        <h1>Rejoins l'aventure <span>Prime V5</span></h1>
+        <p class="subtitle">Télécharge le launcher officiel. Tout est déjà configuré : installe, entre ton pseudo, et lance directement la survie.</p>
+
+        <a href="https://github.com/jrlytb/PrimeV5-Pack/releases/download/v1.0.1/Prime.V5.Launcher-setup-2.2.1.exe" class="btn-download">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Télécharger pour Windows (.exe)
+        </a>
+        <div class="meta">Windows 10 / 11 (64-bit) • Installation automatique</div>
+
+        <div>
+            <div class="ip-box" onclick="copyIp()">
+                <span class="ip-tag" id="ipStatus">IP SERVEUR</span>
+                <code>deglingosurvie.freeboxos.fr:16000</code>
+            </div>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">ÉTAPE 01</div>
+                <h3>Installe le launcher</h3>
+                <p>Si Windows affiche un écran bleu, clique sur <strong>Informations complémentaires</strong> puis <strong>Exécuter quand même</strong>.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">ÉTAPE 02</div>
+                <h3>Entre ton pseudo</h3>
+                <p>Aucune connexion Microsoft requise : choisis simplement ton pseudo en jeu.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">ÉTAPE 03</div>
+                <h3>Lance la survie</h3>
+                <p>Clique sur <strong>Lancer la survie</strong> : les mods se téléchargent tout seuls.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyIp() {
+            navigator.clipboard.writeText('deglingosurvie.freeboxos.fr:16000');
+            const tag = document.getElementById('ipStatus');
+            tag.textContent = 'COPIÉ !';
+            tag.style.color = '#4ade80';
+            setTimeout(() => {
+                tag.textContent = 'IP SERVEUR';
+                tag.style.color = '';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
