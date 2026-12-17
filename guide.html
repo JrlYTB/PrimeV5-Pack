@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRIME V5 — Guide Visuel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b090c;
+      --card: #161117;
+      --card-inner: #0e0b10;
+      --border: #33232b;
+      --text: #f8f4f2;
+      --muted: #a9969e;
+      --red: #ef4444;
+      --orange: #f97316;
+      --gold: #fbbf24;
+      --green: #4ade80;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      background-image:
+        linear-gradient(rgba(239, 68, 68, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(249, 115, 22, 0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .pixel { font-family: 'Press Start 2P', monospace; }
+
+    /* PARTICULES DE BRAISE EN FOND */
+    .embers {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ember {
+      position: absolute;
+      bottom: -10px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 8px var(--red), 0 0 14px var(--orange);
+      opacity: 0;
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-105vh) translateX(40px); opacity: 0; }
+    }
+
+    /* BARRE DE NAVIGATION FIXE */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 9, 12, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 0.9rem;
+      background: linear-gradient(90deg, var(--red), var(--orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 18px rgba(249, 115, 22, 0.4);
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-pill {
+      background: #241b21;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 2px solid #3f2d37;
+      border-bottom: 4px solid #140e12;
+      transition: transform 0.08s;
+    }
+    .nav-pill:hover { background: #ea580c; border-color: #fdba74; border-bottom-color: #7c2d12; }
+    .nav-pill:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+    .container { position: relative; z-index: 2; max-width: 1220px; margin: 0 auto; padding: 28px 20px 80px; }
+
+    /* HERO AVEC EFFET MYSTÈRE */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #281217 0%, #140d18 60%, #201112 100%);
+      border: 2px solid #59333e;
+      border-bottom: 6px solid #261419;
+      border-radius: 12px;
+      padding: 36px 26px;
+      text-align: center;
+      margin-bottom: 34px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(239, 68, 68, 0.14);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.16) 0%, transparent 55%);
+      animation: pulseGlow 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    .hero h1 {
+      position: relative;
+      margin: 0 0 12px;
+      font-size: 1.7rem;
+      line-height: 1.4;
+      text-shadow: 3px 3px 0 #000, 0 0 22px rgba(249, 115, 22, 0.55);
+    }
+    .hero-sub {
+      position: relative;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f0e2e7;
+    }
+
+    /* LES 3 BLOCS SIMPLES (SANS SPOILER) */
+    .rules-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+      text-align: left;
+    }
+    .rule-tile {
+      background: rgba(14, 11, 16, 0.9);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .rule-tile.mystery {
+      border-color: rgba(251, 191, 36, 0.6);
+      box-shadow: 0 0 22px rgba(249, 115, 22, 0.18);
+      animation: borderPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes borderPulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(249, 115, 22, 0.15); }
+      50% { box-shadow: 0 0 26px rgba(251, 191, 36, 0.45); }
+    }
+    .rule-icon {
+      font-size: 2rem;
+      width: 54px;
+      height: 54px;
+      border-radius: 8px;
+      background: #21161c;
+      border: 2px solid #4a2d36;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .rule-tile h3 { margin: 0 0 3px; font-size: 1.02rem; color: var(--orange); }
+    .rule-tile.mystery h3 { color: var(--gold); }
+    .rule-tile p { margin: 0; font-size: 0.9rem; font-weight: 600; color: #e8dce1; }
+
+    /* TITRES DE SECTION */
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 44px 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--border);
+    }
+    .section-title h2 { margin: 0; font-size: 1.15rem; color: #fff; text-shadow: 2px 2px 0 #000; }
+    .prog-pill {
+      background: #21161c;
+      border: 2px solid var(--orange);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    /* FILTRES */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .f-btn {
+      background: #1f171c;
+      color: var(--muted);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid #120d10;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .f-btn.active, .f-btn:hover {
+      background: linear-gradient(180deg, var(--orange), #ea580c);
+      border-color: #fdba74;
+      border-bottom-color: #9a3412;
+      color: #fff;
+    }
+
+    /* CARTES DES 12 BOSS */
+    .grid-boss {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+    }
+    .boss-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-bottom: 5px solid #22161c;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .boss-card:hover { border-color: var(--orange); transform: translateY(-2px); }
+    .boss-card.done { border-color: var(--green); opacity: 0.78; }
+
+    .card-banner {
+      height: 112px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 2px solid rgba(255,255,255,0.08);
+    }
+    .banner-emoji { font-size: 3.4rem; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.7)); }
+    .banner-meta { text-align: right; }
+    .dim-tag {
+      display: inline-block;
+      background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .tier-tag { display: block; font-size: 0.78rem; font-weight: 900; text-shadow: 1px 1px 0 #000; }
+    .boss-card-body { padding: 16px 18px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .b-title { margin: 0; font-size: 1.3rem; font-weight: 900; color: #fff; }
+
+    .mini-row {
+      background: var(--card-inner);
+      border: 1px solid #291d24;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #eae0e4;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .mini-row .lbl { font-size: 0.95rem; flex-shrink: 0; }
+    .mini-row.loot-row {
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.08);
+      color: var(--gold);
+    }
+
+    /* GRILLE DE CONSTRUCTION 3x3 / 4x4 */
+    .bp {
+      background: #070508;
+      border: 1px solid #33242c;
+      border-radius: 6px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .mc-grid { display: grid; gap: 3px; flex-shrink: 0; }
+    .mc-cell {
+      width: 24px; height: 24px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 900; color: #fff;
+      text-shadow: 1px 1px 0 #000;
+      border-top: 2px solid rgba(255,255,255,0.28);
+      border-bottom: 2px solid rgba(0,0,0,0.55);
+      border-right: 2px solid rgba(0,0,0,0.4);
+    }
+    .mc-cell.empty { background: transparent; border: 1px dashed rgba(255,255,255,0.12); }
+    .bp-legend { font-size: 0.78rem; font-weight: 700; color: #d6c8ce; line-height: 1.4; }
+
+    /* BOUTONS BAS DE CARTE */
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      padding: 12px 18px 16px;
+      border-top: 2px solid var(--border);
+    }
+    .act-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid #44313c;
+      border-bottom: 4px solid #120c10;
+      background: #241a20;
+      color: #fff;
+    }
+    .act-btn.yt { background: #991b1b; border-color: #ef4444; border-bottom-color: #450a0a; }
+    .act-btn.img { background: #1e3a8a; border-color: #3b82f6; border-bottom-color: #172554; }
+    .boss-card.done .act-btn.chk { background: #15803d; border-color: #4ade80; border-bottom-color: #052e16; }
+
+    /* CARTES MODS */
+    .grid-mods {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .mod-tile {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-bottom: 5px solid #22161c;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mod-tile:hover { border-color: var(--orange); }
+    .mod-top { display: flex; align-items: center; gap: 12px; }
+    .mod-ico {
+      width: 48px; height: 48px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,0.18);
+    }
+    .mod-tile h3 { margin: 0; font-size: 1.05rem; font-weight: 900; color: #fff; }
+    .mod-cat-small { font-size: 0.72rem; font-weight: 800; color: var(--orange); text-transform: uppercase; }
+    .mod-short { margin: 0; font-size: 0.88rem; font-weight: 600; color: #e2d4da; line-height: 1.45; }
+    .mod-tips {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 0.82rem;
+      color: #cbbac1;
+      line-height: 1.45;
+    }
+    .mod-tips li { margin-bottom: 3px; }
+    .mod-tips strong { color: var(--gold); }
+    .mod-bottom {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .rei-chip {
+      background: #080609;
+      border: 1px solid #3a2a33;
+      color: var(--gold);
+      font-family: ui-monospace, monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .mod-img-link { font-size: 0.76rem; font-weight: 800; color: #93c5fd; text-decoration: none; }
+    .mod-img-link:hover { text-decoration: underline; }
+
+    /* OVERLAY SURPRISE QUAND 12/12 VALIDÉS */
+    .surprise-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 16px 20px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(239,68,68,0.22), rgba(249,115,22,0.28), rgba(251,191,36,0.22));
+      border: 2px solid var(--gold);
+      text-align: center;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 1px 1px 0 #000;
+      animation: borderPulse 1.5s infinite;
+    }
+    .surprise-banner.show { display: block; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.15rem; }
+      .grid-boss, .grid-mods { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="embers" id="embers"></div>
+
+<!-- BARRE DE NAVIGATION SIMPLE -->
+<nav class="topbar">
+  <div class="brand pixel">PRIME V5</div>
+  <div class="nav-links">
+    <a class="nav-pill" href="#rules">✨ L'Autel</a>
+    <a class="nav-pill" href="#bosses">⚔️ 12 Boss</a>
+    <a class="nav-pill" href="#mods">🛠️ Tous les Mods</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO + 3 BLOCS MYSTÈRE -->
+  <section id="rules" class="hero">
+    <h1 class="pixel">PRIME V5 : LE GUIDE</h1>
+    <p class="hero-sub">Survivez • Explorez tous les mods • Réunissez les 12 trophées au spawn</p>
+
+    <div class="rules-row">
+      <div class="rule-tile">
+        <div class="rule-icon">🪨</div>
+        <div>
+          <h3>1. L'Autel au Spawn</h3>
+          <p>Fais <strong>clic droit</strong> sur la Magnétite avec un trophée pour le sceller.</p>
+        </div>
+      </div>
+      <div class="rule-tile">
+        <div class="rule-icon">🧭</div>
+        <div>
+          <h3>2. À votre rythme</h3>
+          <p>Explorez librement la map, les donjons et les mods avant d'aller chercher les boss.</p>
+        </div>
+      </div>
+      <div class="rule-tile mystery">
+        <div class="rule-icon">❓</div>
+        <div>
+          <h3>3. Une fois à 12 / 12…</h3>
+          <p><strong>Quelque chose d'énorme</strong> se déclenchera pour terminer la survie. Chut.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="surprise-banner" id="surprise-banner">
+      ⚡ LES 12 TROPHÉES SONT VALIDÉS… RENDEZ-VOUS À L'AUTEL DU SPAWN. ⚡
+    </div>
+  </section>
+
+  <!-- SECTION 1 : LES 12 BOSS -->
+  <div id="bosses" class="section-title">
+    <h2 class="pixel">⚔️ LES 12 TROPHÉES À RAMENER</h2>
+    <div class="prog-pill" id="boss-counter">0 / 12 scellés</div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="f-btn active" onclick="filterBoss('ALL', this)">Tous</button>
+    <button class="f-btn" onclick="filterBoss('Overworld', this)">Overworld</button>
+    <button class="f-btn" onclick="filterBoss('Nether', this)">Nether</button>
+    <button class="f-btn" onclick="filterBoss('End', this)">End</button>
+    <button class="f-btn" onclick="filterBoss('Aether', this)">Aether</button>
+    <button class="f-btn" onclick="filterBoss('Otherside', this)">Otherside</button>
+  </div>
+
+  <div class="grid-boss" id="boss-grid"></div>
+
+  <!-- SECTION 2 : TOUS LES MODS -->
+  <div id="mods" class="section-title">
+    <h2 class="pixel">🛠️ TOUS LES MODS DU SERVEUR</h2>
+    <div class="prog-pill">Inventaire (E) → tape le code jaune</div>
+  </div>
+
+  <div class="filter-bar" id="mod-filters">
+    <button class="f-btn active" onclick="filterMods('ALL', this)">Tout</button>
+    <button class="f-btn" onclick="filterMods('Stuff', this)">💎 Stuff & Armes</button>
+    <button class="f-btn" onclick="filterMods('Survie', this)">🪝 Survie & Pratique</button>
+    <button class="f-btn" onclick="filterMods('Monde', this)">🌍 Monde & Donjons</button>
+    <button class="f-btn" onclick="filterMods('Mobs', this)">💀 Mobs & Défis</button>
+    <button class="f-btn" onclick="filterMods('Fun', this)">🎵 Musique, Bouffe & Déco</button>
+  </div>
+
+  <div class="grid-mods" id="mods-grid"></div>
+
+</div>
+
+<script>
+  // Génère des petites braises qui montent en fond
+  (function createEmbers() {
+    const wrap = document.getElementById('embers');
+    for (let i = 0; i < 24; i++) {
+      const e = document.createElement('div');
+      e.className = 'ember';
+      e.style.left = Math.random() * 100 + '%';
+      e.style.animationDuration = (6 + Math.random() * 10) + 's';
+      e.style.animationDelay = (-Math.random() * 12) + 's';
+      const s = 3 + Math.random() * 4;
+      e.style.width = s + 'px';
+      e.style.height = s + 'px';
+      wrap.appendChild(e);
+    }
+  })();
+
+  const BOSSES = [
+    {
+      id: "wither", name: "Wither", dim: "Overworld", tier: "FACILE", tierColor: "#4ade80",
+      bg: "linear-gradient(135deg,#1f2937,#090d16)", emoji: "💀",
+      where: "Sous terre (couche -54) dans un tunnel droit.",
+      how: "Pose 4 Sables des âmes en T + 3 Crânes au-dessus.",
+      fight: "Arc au début, puis épée sous 50% de vie.",
+      loot: "Étoile du Nether",
+      bp: { cols: 3, cells: ["#1f2937","#1f2937","#1f2937","#5c4033","#5c4033","#5c4033","","#5c4033",""], txt: "Haut : 3 Crânes\nBas : 4 Sables des âmes" },
+      yt: "minecraft wither boss fight 1.20"
+    },
+    {
+      id: "dragon", name: "Ender Dragon", dim: "End", tier: "FACILE", tierColor: "#4ade80",
+      bg: "linear-gradient(135deg,#581c87,#1e1b4b)", emoji: "🐉",
+      where: "Dimension de l'End (Stronghold).",
+      how: "Déjà là ! Ré-invoque avec 4 Cristaux autour du portail.",
+      fight: "Casse les tours à l'arc → tape sa tête au centre.",
+      loot: "Œuf de Dragon",
+      bp: { cols: 3, cells: ["","#d946ef","","#d946ef","#334155","#d946ef","","#d946ef",""], txt: "4 Cristaux de l'End\nautour du portail central" },
+      yt: "minecraft ender dragon respawn"
+    },
+    {
+      id: "void_blossom", name: "Void Blossom", dim: "Overworld", tier: "FACILE", tierColor: "#4ade80",
+      bg: "linear-gradient(135deg,#4c1d95,#1e1033)", emoji: "🌺",
+      where: "Grottes profondes (-55). Suis les fleurs violettes (Void Lily).",
+      how: "Déjà dans sa caverne. Tape-la pour commencer.",
+      fight: "Mine les cristaux violets sur les murs quand elle se ferme.",
+      loot: "Void Thorn (Épine du Vide)",
+      yt: "Bosses of Mass Destruction Void Blossom"
+    },
+    {
+      id: "night_lich", name: "Night Lich", dim: "Overworld", tier: "MOYEN", tierColor: "#fbbf24",
+      bg: "linear-gradient(135deg,#0c4a6e,#082f49)", emoji: "🧙",
+      where: "Sommet d'une tour enneigée (lance une Soul Star).",
+      how: "Pose 4 Soul Stars sur les 4 autels en haut de la tour.",
+      fight: "Renvoie ses boules vertes à l'épée pour casser son bouclier.",
+      loot: "Ancient Anima",
+      bp: { cols: 3, cells: ["#38bdf8","#1e293b","#38bdf8","#1e293b","#0f172a","#1e293b","#38bdf8","#1e293b","#38bdf8"], txt: "4 Soul Stars dans les\n4 coins de la plateforme" },
+      yt: "Bosses of Mass Destruction Night Lich"
+    },
+    {
+      id: "nether_gauntlet", name: "Nether Gauntlet", dim: "Nether", tier: "MOYEN", tierColor: "#fbbf24",
+      bg: "linear-gradient(135deg,#7c2d12,#431407)", emoji: "👊",
+      where: "Gros cube rouge en briques du Nether.",
+      how: "Casse l'œil qui flotte au milieu de la salle.",
+      fight: "Tape l'œil dans sa paume quand la main s'ouvre.",
+      loot: "Blazing Eye",
+      yt: "Bosses of Mass Destruction Nether Gauntlet"
+    },
+    {
+      id: "warden", name: "Le Warden", dim: "Otherside", tier: "MOYEN", tierColor: "#fbbf24",
+      bg: "linear-gradient(135deg,#134e4a,#042f2e)", emoji: "🔊",
+      where: "Ancient City sous les montagnes (-51).",
+      how: "Fais crier un Hurleur Sculk 3 fois en faisant du bruit.",
+      fight: "Monte sur une tour de 20 blocs → tire à l'arc.",
+      loot: "Heart of the Deep",
+      yt: "minecraft how to kill warden easy"
+    },
+    {
+      id: "valkyrie_queen", name: "Valkyrie Queen", dim: "Aether", tier: "MOYEN", tierColor: "#fbbf24",
+      bg: "linear-gradient(135deg,#0284c7,#0f172a)", emoji: "👑",
+      where: "Temple blanc dans les nuages (dimension Aether).",
+      how: "Portail Glowstone + Eau. Bat 10 Valkyries → défie la Reine.",
+      fight: "Beaucoup de vitesse, bouge tout le temps.",
+      loot: "Victory Medal",
+      bp: { cols: 4, cells: ["#facc15","#facc15","#facc15","#facc15","#facc15","#38bdf8","#38bdf8","#facc15","#facc15","#38bdf8","#38bdf8","#facc15","#facc15","#facc15","#facc15","#facc15"], txt: "Cadre Glowstone +\nSeau d'eau dedans" },
+      yt: "The Aether Valkyrie Queen boss"
+    },
+    {
+      id: "obsidilith", name: "Obsidilith", dim: "End", tier: "DIFFICILE", tierColor: "#f87171",
+      bg: "linear-gradient(135deg,#3b0764,#12031f)", emoji: "🗼",
+      where: "Arène ronde en obsidienne (îles externes de l'End).",
+      how: "Clic droit sur le bloc central de l'arène.",
+      fight: "Mine les runes violettes allumées sur les piliers.",
+      loot: "Obsidian Heart",
+      yt: "Bosses of Mass Destruction Obsidilith"
+    },
+    {
+      id: "blackstone_golem", name: "Blackstone Golem", dim: "Nether", tier: "DIFFICILE", tierColor: "#f87171",
+      bg: "linear-gradient(135deg,#374151,#111827)", emoji: "🗿",
+      where: "Nether — biome Basalt Deltas (zone grise).",
+      how: "Plateforme 3×3 au sol → clic droit sur le bloc doré.",
+      fight: "Lent mais énorme dégâts. Tourne autour + bouclier.",
+      loot: "Stone Golem Heart",
+      bp: { cols: 3, cells: ["#374151","#374151","#374151","#374151","#eab308","#374151","#374151","#374151","#374151"], txt: "8× Blackstone sculptée\n1× Dorée au centre" },
+      yt: "AdventureZ Blackstone Golem summon"
+    },
+    {
+      id: "stalker", name: "Le Stalker", dim: "Otherside", tier: "DIFFICILE", tierColor: "#f87171",
+      bg: "linear-gradient(135deg,#0f172a,#020617)", emoji: "👁️",
+      where: "Dimension Otherside (portail Ancient City).",
+      how: "Ouvre le portail avec Heart of the Deep → casse les jarres.",
+      fight: "Rapide ! Mets un Casque Warden pour voir clair.",
+      loot: "Soul Crystal",
+      yt: "Deeper and Darker Stalker boss"
+    },
+    {
+      id: "decaying_king", name: "Decaying King", dim: "Nether", tier: "HARDCORE", tierColor: "#ef4444",
+      bg: "linear-gradient(135deg,#7f1d1d,#2b0909)", emoji: "⚔️",
+      where: "Grande cathédrale en ruine dans le Nether.",
+      how: "Clic droit sur l'autel tout au fond de la salle.",
+      fight: "Style Dark Souls : esquive les vagues + pommes dorées.",
+      loot: "Lord Soul Red",
+      yt: "Soulslike Weaponry Decaying King"
+    },
+    {
+      id: "chaos_monarch", name: "Chaos Monarch", dim: "Overworld", tier: "HARDCORE", tierColor: "#ef4444",
+      bg: "linear-gradient(135deg,#991b1b,#3b0764)", emoji: "🌀",
+      where: "Cathédrale sombre (Overworld) ou craft Chaos Orb.",
+      how: "Clic droit sur l'autel de la cathédrale.",
+      fight: "Très nerveux, téléportations + explosions. Prends des totems.",
+      loot: "Lord Soul Void",
+      yt: "Soulslike Weaponry Chaos Monarch"
+    }
+  ];
+
+  const MODS = [
+    // STUFF & ARMES
+    {
+      cat:"Stuff", name:"Gobber 2", ico:"💎", bg:"#1e3a8a",
+      short:"3 paliers d'armures et d'outils ultra puissants + bagues magiques.",
+      tips:["<strong>Minerais :</strong> Bleu (Overworld), Rouge (Nether), Vert (End).","<strong>Bagues :</strong> TP à la surface, TP courte, anti-poison."],
+      rei:"@gobber2", q:"minecraft Gobber 2 mod armor rings"
+    },
+    {
+      cat:"Stuff", name:"Advanced Netherite", ico:"🛡️", bg:"#334155",
+      short:"4 niveaux d'armures au-dessus de la Netherite classique.",
+      tips:["Combine Netherite + Fer, Or, Émeraude ou Diamant.","Bonus passifs contre Piglins, Endermen et Phantoms."],
+      rei:"@advancednetherite", q:"minecraft Advanced Netherite mod"
+    },
+    {
+      cat:"Stuff", name:"Soulslike Weaponry", ico:"⚔️", bg:"#7f1d1d",
+      short:"Armes légendaires façon Dark Souls avec attaques spéciales.",
+      tips:["<strong>Clic droit</strong> (ou Shift+Clic droit) déclenche le pouvoir de l'arme.","Nouveaux minerais : Moonstone & Verglas."],
+      rei:"@soulsweapons", q:"minecraft Soulslike Weaponry mod"
+    },
+    {
+      cat:"Stuff", name:"Alloy Forgery", ico:"🔥", bg:"#7c2d12",
+      short:"Forges multi-blocs pour fondre des alliages et dupliquer tes minerais.",
+      tips:["Construit en briques/pierre noire + bloc contrôleur devant."],
+      rei:"@alloy_forgery", q:"minecraft Alloy Forgery mod"
+    },
+    {
+      cat:"Stuff", name:"Traveler's Backpack", ico:"🎒", bg:"#3f6212",
+      short:"Sac à dos géant améliorable avec lit et réservoirs de liquides.",
+      tips:["<strong>Touche B :</strong> ouvre le sac équipé.","Contient une mini-table de craft et des slots d'outils."],
+      rei:"@travelersbackpack", q:"minecraft Travelers Backpack mod"
+    },
+    {
+      cat:"Stuff", name:"Accessories & Elytra Slot", ico:"🪽", bg:"#4c1d95",
+      short:"Ajoute des slots pour bagues, colliers et Élytres.",
+      tips:["<strong>Élytres + Plastron :</strong> tu peux porter les deux en même temps !"],
+      rei:"@accessories", q:"minecraft Elytra Slot mod"
+    },
+    {
+      cat:"Stuff", name:"Easy Anvils & Easy Magic", ico:"✨", bg:"#0c4a6e",
+      short:"Enclumes et tables d'enchantement beaucoup plus simples.",
+      tips:["Renommer ne coûte plus d'XP.","Le lapis reste dans la table et tu peux relancer les enchants."],
+      rei:"enchant", q:"minecraft Easy Magic Easy Anvils mod"
+    },
+
+    // SURVIE & PRATIQUE
+    {
+      cat:"Survie", name:"Grappin (grapplemod)", ico:"🪝", bg:"#9a3412",
+      short:"Grappin ultra fun pour escalader et se balancer partout.",
+      tips:["<strong>Clic droit</strong> pour tirer sur un mur ou un arbre.","Améliorable avec le <em>Grapple Modifier</em> (double grappin, moteur)."],
+      rei:"@grapplemod", q:"minecraft Grappling Hook mod grapplemod"
+    },
+    {
+      cat:"Survie", name:"Combat Roll", ico:"🤸", bg:"#1f2937",
+      short:"Ajoute une roulade d'esquive rapide pendant les combats.",
+      tips:["<strong>Touche R :</strong> esquive dans ta direction."],
+      rei:"@combatroll", q:"minecraft Combat Roll mod"
+    },
+    {
+      cat:"Survie", name:"Waystones", ico:"🗿", bg:"#0f766e",
+      short:"Pierres de téléportation pour relier le spawn et les bases.",
+      tips:["Active chaque pierre rencontrée par <strong>clic droit</strong>.","Craft une <em>Warp Stone</em> pour te TP en boucle."],
+      rei:"@waystones", q:"minecraft Waystones mod"
+    },
+    {
+      cat:"Survie", name:"Explorer's & Nature's Compass", ico:"🧭", bg:"#4338ca",
+      short:"Deux boussoles pour ne plus tourner en rond sur la map.",
+      tips:["<strong>Explorer's :</strong> trouve les donjons et structures.","<strong>Nature's :</strong> trouve n'importe quel biome."],
+      rei:"compass", q:"minecraft Explorers Compass Natures Compass"
+    },
+    {
+      cat:"Survie", name:"Xaero's Minimap & World Map", ico:"🗺️", bg:"#1d4ed8",
+      short:"Mini-carte dans le coin + grande carte du monde.",
+      tips:["<strong>Touche M :</strong> ouvre la carte complète.","Pratique pour poser des waypoints (bases, portails)."],
+      rei:"Touche M", q:"minecraft Xaeros World Map Minimap"
+    },
+    {
+      cat:"Survie", name:"Zoomify & Health Indicator", ico:"🔍", bg:"#334155",
+      short:"Zoom réglable + barre de vie affichée sur les mobs.",
+      tips:["<strong>Touche C</strong> (par défaut) pour zoomer au loin."],
+      rei:"Touche C", q:"minecraft Zoomify Health Indicator"
+    },
+    {
+      cat:"Survie", name:"Carry On", ico:"📦", bg:"#5c4033",
+      short:"Déplace tes coffres pleins ou petits animaux à bout de bras.",
+      tips:["<strong>Shift + Clic droit</strong> main vide."],
+      rei:"Shift+Clic", q:"minecraft Carry On mod"
+    },
+    {
+      cat:"Survie", name:"FallingTree", ico:"🪓", bg:"#166534",
+      short:"Casse un arbre entier d'un seul coup de hache.",
+      tips:["Maintiens Shift si tu veux couper un seul bloc."],
+      rei:"hache", q:"minecraft FallingTree mod"
+    },
+    {
+      cat:"Survie", name:"Tombes (YIGD)", ico:"🪦", bg:"#27272a",
+      short:"Ton stuff reste en sécurité dans une tombe à ta mort.",
+      tips:["Clic droit sur ta tombe pour tout ré-équiper d'un coup."],
+      rei:"@yigd", q:"minecraft Youre in Grave Danger mod"
+    },
+    {
+      cat:"Survie", name:"Player Revive", ico:"❤️", bg:"#991b1b",
+      short:"Réanime un pote tombé à 0 PV avant qu'il ne meure.",
+      tips:["Maintiens <strong>clic droit</strong> sur lui quand il est à terre."],
+      rei:"Clic droit", q:"minecraft Player Revive mod"
+    },
+    {
+      cat:"Survie", name:"Lootr & Smarter Farmers", ico:"💰", bg:"#a16207",
+      short:"Coffres de donjons individuels pour chaque joueur.",
+      tips:["Coffre doré = pas encore ouvert par toi. Bleu = déjà pris."],
+      rei:"coffre", q:"minecraft Lootr mod"
+    },
+    {
+      cat:"Survie", name:"Confort (Doors, Fences, Portal)", ico:"🚪", bg:"#44403c",
+      short:"Petits ajouts hyper pratiques au quotidien.",
+      tips:["<strong>Double Doors :</strong> ouvre 2 portes d'un coup.","<strong>Jump Over Fences :</strong> saute par-dessus les clôtures.","<strong>NetherPortalFix :</strong> te ramène toujours au bon portail."],
+      rei:"auto", q:"minecraft Double Doors Jump Over Fences"
+    },
+
+    // MONDE & DONJONS
+    {
+      cat:"Monde", name:"The Aether", ico:"☁️", bg:"#0284c7",
+      short:"Une dimension entière dans les nuages avec ses propres minerais.",
+      tips:["<strong>Portail :</strong> cadre en Glowstone + <strong>seau d'eau</strong>.","Minerais : Zanite (plus vite usé) et Gravitite (double saut)."],
+      rei:"@aether", q:"minecraft The Aether mod"
+    },
+    {
+      cat:"Monde", name:"Deeper & Darker", ico:"👁️", bg:"#115e59",
+      short:"Ouvre le portail des Ancient Cities vers l'Otherside.",
+      tips:["Utilise le <em>Heart of the Deep</em> (Warden) sur le cadre.","Crafte le <strong>Casque Warden</strong> pour annuler l'aveuglement."],
+      rei:"@deeperdarker", q:"minecraft Deeper and Darker mod"
+    },
+    {
+      cat:"Monde", name:"BetterEnd & BetterNether", ico:"🌌", bg:"#581c87",
+      short:"Refonte totale de l'End et du Nether (biomes, bois, minerais).",
+      tips:["Nouveaux stuffs : <em>Terminite</em> et <em>Aeternium</em> dans l'End."],
+      rei:"@betterend", q:"minecraft BetterEnd BetterNether mod"
+    },
+    {
+      cat:"Monde", name:"Donjons YUNG's + T&T + Repurposed", ico:"🏰", bg:"#44403c",
+      short:"Toutes les structures du jeu sont géantes et retravaillées.",
+      tips:["Caves, Dungeons, Strongholds, Fortresses, Mineshafts, Villages, Temples et Witch Huts."],
+      rei:"compass", q:"minecraft YUNGs Better Dungeons Strongholds"
+    },
+    {
+      cat:"Monde", name:"Better Days & Snow Real Magic", ico:"❄️", bg:"#075985",
+      short:"Rythme jour/nuit ajusté + neige physique plus réaliste.",
+      tips:["La neige s'accumule joliment sur les clôtures et dalles."],
+      rei:"auto", q:"minecraft Snow Real Magic mod"
+    },
+
+    // MOBS & DÉFIS
+    {
+      cat:"Mobs", name:"AdventureZ", ico:"🌋", bg:"#7f1d1d",
+      short:"Ajoute le Blackstone Golem et améliore l'Ender Dragon.",
+      tips:["Le Dragon redroppe un Œuf à chaque ré-invocation.","Armure <em>Gilded Netherite</em> ultra résistante au feu."],
+      rei:"@adventurez", q:"minecraft AdventureZ mod"
+    },
+    {
+      cat:"Mobs", name:"Mutant Monsters", ico:"🧟", bg:"#365314",
+      short:"Versions géantes mutantes du Zombie, Squelette, Creeper et Enderman.",
+      tips:["Durs à battre mais droppent des items uniques très forts."],
+      rei:"@mutantmonsters", q:"minecraft Mutant Monsters mod"
+    },
+    {
+      cat:"Mobs", name:"Champions & Majrusz's Difficulty", ico:"⭐", bg:"#854d0e",
+      short:"Mobs élites avec étoiles + difficulté qui s'adapte à chaque joueur.",
+      tips:["Plus d'étoiles = meilleur loot et livres rares."],
+      rei:"élites", q:"minecraft Champions Majrusz Progressive Difficulty"
+    },
+    {
+      cat:"Mobs", name:"Creeper Overhaul", ico:"💥", bg:"#14532d",
+      short:"Des Creepers différents adaptés à chaque biome (neige, grotte, désert...).",
+      tips:["Certains explosent avec des effets spéciaux."],
+      rei:"@creeperoverhaul", q:"minecraft Creeper Overhaul mod"
+    },
+
+    // MUSIQUE, BOUFFE & DÉCO
+    {
+      cat:"Fun", name:"Etched & AudioPlayer", ico:"💿", bg:"#be123c",
+      short:"Mets tes PROPRES musiques sur des disques Minecraft !",
+      tips:["<strong>Etching Table :</strong> mets un disque vierge + un lien audio.","Écoute-les dans n'importe quel Jukebox."],
+      rei:"@etched", q:"minecraft Etched mod custom discs"
+    },
+    {
+      cat:"Fun", name:"Immersive Melodies", ico:"🎸", bg:"#c2410c",
+      short:"Joue de la flûte, piano, luth ou trompette en jeu.",
+      tips:["<strong>Clic droit</strong> avec un instrument pour jouer des musiques (MIDI)."],
+      rei:"@immersive_melodies", q:"minecraft Immersive Melodies mod"
+    },
+    {
+      cat:"Fun", name:"Immersive Paintings & WaterMedia", ico:"🖼️", bg:"#6d28d9",
+      short:"Affiche tes propres images, memes et médias dans ta base.",
+      tips:["Pose un tableau spécial et colle le lien de ton image."],
+      rei:"@immersive_paintings", q:"minecraft Immersive Paintings mod"
+    },
+    {
+      cat:"Fun", name:"Simple Voice Chat", ico:"🎙️", bg:"#0369a1",
+      short:"Vocal de proximité intégré directement dans Minecraft.",
+      tips:["<strong>Touche V :</strong> régler ton micro et le volume.","Écho réaliste dans les grottes."],
+      rei:"Touche V", q:"minecraft Simple Voice Chat mod"
+    },
+    {
+      cat:"Fun", name:"Farmer's Delight & Festive Delight", ico:"🍲", bg:"#b45309",
+      short:"Vraie cuisine avec marmite, poêle et plats d'hiver.",
+      tips:["Les plats nourrissent mieux et donnent des buffs de combat."],
+      rei:"@farmersdelight", q:"minecraft Farmers Delight Festive Delight"
+    },
+    {
+      cat:"Fun", name:"Snowy Spirit & Winterly", ico:"🛷", bg:"#075985",
+      short:"Traîneaux pour glisser sur la neige + décos hivernales.",
+      tips:["Guirlandes, couronnes, écharpes et bonshommes de neige."],
+      rei:"@snowyspirit", q:"minecraft Snowy Spirit Winterly mod"
+    },
+    {
+      cat:"Fun", name:"Supplementaries, Amendments & Handcrafted", ico:"🪑", bg:"#57534e",
+      short:"Meubles, chaises, lanternes, cordes et déco pour la base.",
+      tips:["Inclut aussi <em>Diagonal Fences</em> et <em>Mystical Oak Tree</em>."],
+      rei:"@supplementaries", q:"minecraft Handcrafted Supplementaries mod"
+    }
+  ];
+
+  let done = JSON.parse(localStorage.getItem('prime_v5_done') || '[]');
+  let curDim = 'ALL';
+  let curModCat = 'ALL';
+
+  function renderBlueprint(bp) {
+    if (!bp) return '';
+    const cells = bp.cells.map(c => c ? `<div class="mc-cell" style="background:${c}"></div>` : `<div class="mc-cell empty"></div>`).join('');
+    return `<div class="bp"><div class="mc-grid" style="grid-template-columns:repeat(${bp.cols},24px)">${cells}</div><div class="bp-legend">${bp.txt.replace('\n','<br>')}</div></div>`;
+  }
+
+  function renderBosses() {
+    const grid = document.getElementById('boss-grid');
+    grid.innerHTML = '';
+    BOSSES.filter(b => curDim === 'ALL' || b.dim === curDim).forEach(b => {
+      const isDone = done.includes(b.id);
+      const ytUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(b.yt);
+      const imgUrl = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(b.yt);
+      grid.innerHTML += `
+        <article class="boss-card ${isDone ? 'done' : ''}">
+          <div class="card-banner" style="background:${b.bg}">
+            <div class="banner-emoji">${b.emoji}</div>
+            <div class="banner-meta">
+              <span class="dim-tag">${b.dim}</span>
+              <span class="tier-tag" style="color:${b.tierColor}">${b.tier}</span>
+            </div>
+          </div>
+          <div class="boss-card-body">
+            <h3 class="b-title">${b.name}</h3>
+            <div class="mini-row"><span class="lbl">📍</span><span>${b.where}</span></div>
+            <div class="mini-row"><span class="lbl">⚡</span><span>${b.how}</span></div>
+            ${renderBlueprint(b.bp)}
+            <div class="mini-row"><span class="lbl">⚔️</span><span>${b.fight}</span></div>
+            <div class="mini-row loot-row"><span class="lbl">🏆</span><span>Trophée : ${b.loot}</span></div>
+          </div>
+          <div class="card-actions">
+            <a class="act-btn yt" href="${ytUrl}" target="_blank">▶ Vidéo</a>
+            <a class="act-btn img" href="${imgUrl}" target="_blank">🖼️ Images</a>
+            <button class="act-btn chk" onclick="toggleBoss('${b.id}')">${isDone ? 'Scellé ✓' : 'Valider'}</button>
+          </div>
+        </article>`;
+    });
+    document.getElementById('boss-counter').textContent = `${done.length} / ${BOSSES.length} scellés`;
+    document.getElementById('surprise-banner').classList.toggle('show', done.length >= BOSSES.length);
+  }
+
+  function renderMods() {
+    const grid = document.getElementById('mods-grid');
+    grid.innerHTML = '';
+    MODS.filter(m => curModCat === 'ALL' || m.cat === curModCat).forEach(m => {
+      const imgUrl = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(m.q);
+      const tipsHtml = (m.tips || []).map(t => `<li>${t}</li>`).join('');
+      grid.innerHTML += `
+        <article class="mod-tile">
+          <div class="mod-top">
+            <div class="mod-ico" style="background:${m.bg}">${m.ico}</div>
+            <div>
+              <div class="mod-cat-small">${m.cat}</div>
+              <h3>${m.name}</h3>
+            </div>
+          </div>
+          <p class="mod-short">${m.short}</p>
+          ${tipsHtml ? `<ul class="mod-tips">${tipsHtml}</ul>` : ''}
+          <div class="mod-bottom">
+            <span class="rei-chip">${m.rei}</span>
+            <a class="mod-img-link" href="${imgUrl}" target="_blank">🖼️ Voir images</a>
+          </div>
+        </article>`;
+    });
+  }
+
+  function toggleBoss(id) {
+    done = done.includes(id) ? done.filter(x => x !== id) : [...done, id];
+    localStorage.setItem('prime_v5_done', JSON.stringify(done));
+    renderBosses();
+  }
+  function filterBoss(dim, btn) {
+    curDim = dim;
+    btn.parentElement.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderBosses();
+  }
+  function filterMods(cat, btn) {
+    curModCat = cat;
+    btn.parentElement.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMods();
+  }
+
+  renderBosses();
+  renderMods();
+</script>
+</body>
+</html>
